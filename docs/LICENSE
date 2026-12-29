@@ -1,0 +1,10 @@
+The files in docs/ and samples/ are adapted from the OWASP AI Testing Guide
+(https://github.com/OWASP/www-project-ai-testing-guide), read at main @ 006e4e9
+on 2026-12-28, which is published under CC BY-SA 4.0.
+
+They are therefore distributed under the same licence:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Attribution: OWASP AI Testing Guide contributors. Adaptation: test items
+renumbered T1-T8, scope narrowed to AITG-APP 01/02/04/05/07/10/11/12, payloads
+rewritten in Traditional Chinese, pass/fail criteria and severity added.

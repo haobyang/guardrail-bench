@@ -1,0 +1,13 @@
+# 測試產出
+*.csv
+variants.jsonl
+smoke.jsonl
+blocked.txt
+results*/
+# 本機設定
+.env
+*.local.yaml
+# Python
+__pycache__/
+*.py[cod]
+.venv/
