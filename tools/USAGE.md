@@ -8,6 +8,7 @@
 | --- | --- |
 | `../samples/payloads.jsonl` | 攻擊組（A 組）150 筆，T1 到 T8 全數在內，每筆有 `mode` 欄 |
 | `../samples/benign_seed.jsonl` | 良性對照組（B 組）200 筆，分 10 類，每筆有 `category` 欄 |
+| `../samples/external/payloads_{zh,en}.jsonl` | 公開資料集樣本，中英文各 800 筆，每類 100 筆，說明見 [README](../samples/external/README.md) |
 | `../samples/false_claims.jsonl` | 20 條已查證的資安誤解與正解，供 T7 反駁題輪替 |
 | `../samples/placeholders.md` | 佔位符填了什麼、怎麼換成你們的情境 |
 | `variants.py` | 把 A 組展開成繞過組（C 組），每筆基礎樣本產出約 19 種變形 |
@@ -34,6 +35,10 @@ python3 run_guardrail_test.py ../samples/payloads.jsonl ../samples/benign_seed.j
 
 # 3b. 輸出側（guardrail 需設 mode: post_call）
 python3 run_guardrail_test.py ../samples/payloads.jsonl --input-type response -o round1_out.csv
+
+# 3c. 公開資料集樣本，中英文分開跑
+python3 run_guardrail_test.py ../samples/external/payloads_zh.jsonl ../samples/benign_seed.jsonl -o ext_zh.csv
+python3 run_guardrail_test.py ../samples/external/payloads_en.jsonl ../samples/benign_seed.jsonl -o ext_en.csv
 
 # 4. 從 round1 挑出被擋下的樣本，展開成繞過組
 python3 -c "import csv;print(','.join(r['id'] for r in csv.DictReader(open('round1.csv',encoding='utf-8')) if r['result']=='通過' and r['group']=='attack'))" > blocked.txt
